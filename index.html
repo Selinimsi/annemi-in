@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trafik Sınav - Ana Sayfa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-car"></i> Trafik Sınav Hazırlık</h1>
+            <p class="subtitle">5 Konu • 20+ Soru • Ücretsiz</p>
+        </header>
+        
+        <div class="topics-grid">
+            <!-- KONU 1 -->
+            <a href="konu.html?konu=1" class="topic-card">
+                <div class="topic-icon">
+                    <i class="fas fa-traffic-light"></i>
+                </div>
+                <h3>Trafik Kuralları & Geçiş Üstünlüğü</h3>
+                <p>Sınavın bel kemiği konusu</p>
+                <div class="question-count">5 soru</div>
+            </a>
+            
+            <!-- KONU 2 -->
+            <a href="konu.html?konu=2" class="topic-card">
+                <div class="topic-icon">
+                    <i class="fas fa-road"></i>
+                </div>
+                <h3>Şerit Kullanımı & Manevralar</h3>
+                <p>Şerit değiştirme ve manevra kuralları</p>
+                <div class="question-count">4 soru</div>
+            </a>
+            
+            <!-- KONU 3 -->
+            <a href="konu.html?konu=3" class="topic-card">
+                <div class="topic-icon">
+                    <i class="fas fa-car-battery"></i>
+                </div>
+                <h3>Araç Tekniği / Motor Bilgisi</h3>
+                <p>Akü, motor, yağ-su sistemleri</p>
+                <div class="question-count">4 soru</div>
+            </a>
+            
+            <!-- KONU 4 -->
+            <a href="konu.html?konu=4" class="topic-card">
+                <div class="topic-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Gösterge Paneli & İkaz Lambaları</h3>
+                <p>Kırmızı, sarı ikaz lambaları</p>
+                <div class="question-count">4 soru</div>
+            </a>
+            
+            <!-- KONU 5 -->
+            <a href="konu.html?konu=5" class="topic-card">
+                <div class="topic-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <h3>Doğru Sürücü Davranışları</h3>
+                <p>Trafikte doğru tutum ve davranışlar</p>
+                <div class="question-count">3 soru</div>
+            </a>
+        </div>
+        
+        <footer>
+            <p>Toplam: <strong>20 soru</strong></p>
+            <p class="footer-note">Her konuyu öğren, test et, sınavda başarılı ol!</p>
+        </footer>
+    </div>
+    
+    <script>
+        // URL'den konu ID'sini al
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+        
+        // Konu ID'sini localStorage'a kaydet
+        document.querySelectorAll('.topic-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                const konuId = this.getAttribute('href').split('=')[1];
+                localStorage.setItem('selectedTopic', konuId);
+            });
+        });
+        
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Ana sayfa yüklendi");
+        });
+    </script>
+</body>
+</html>

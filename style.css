@@ -1,0 +1,390 @@
+/* ORTAK STİLLER - Tüm sayfalarda kullanılacak */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* BAŞLIK */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #e0e0e0;
+}
+
+h1 {
+    color: #0d47a1;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* GERİ BUTONU */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0d47a1;
+    text-decoration: none;
+    font-size: 1rem;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+.back-btn:hover {
+    text-decoration: underline;
+}
+
+/* KONU KARTLARI */
+.topics-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+@media (min-width: 768px) {
+    .topics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.topic-card {
+    display: block;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s;
+    border: 3px solid #bbdefb;
+    text-align: center;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    border-color: #0d47a1;
+    box-shadow: 0 10px 25px rgba(13, 71, 161, 0.2);
+}
+
+.topic-icon {
+    font-size: 2.5rem;
+    color: #0d47a1;
+    margin-bottom: 15px;
+}
+
+.topic-card h3 {
+    color: #0d47a1;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.topic-card p {
+    color: #546e7a;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.question-count {
+    background: #0d47a1;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+/* BUTONLAR */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(13, 71, 161, 0.3);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+}
+
+.action-buttons {
+    margin-top: 30px;
+}
+
+/* KONU ANLATIM */
+.lesson-content {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 25px 0;
+    line-height: 1.7;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.lesson-content h3 {
+    color: #0d47a1;
+    margin: 20px 0 15px;
+    font-size: 1.4rem;
+}
+
+.lesson-content h4 {
+    color: #1a237e;
+    margin: 15px 0 10px;
+    font-size: 1.1rem;
+}
+
+.lesson-content ul, .lesson-content ol {
+    margin-left: 25px;
+    margin-bottom: 20px;
+}
+
+.lesson-content li {
+    margin-bottom: 10px;
+}
+
+.highlight {
+    background: #fff8e1;
+    border-left: 4px solid #ff9800;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+}
+
+.warning {
+    background: #ffebee;
+    border-left: 4px solid #f44336;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 0 10px 10px 0;
+    color: #c62828;
+}
+
+.note {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: #2e7d32;
+}
+
+/* TEST SAYFASI */
+.progress-container {
+    margin: 25px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: #666;
+}
+
+.score {
+    color: #0d47a1;
+}
+
+/* SORU ALANI */
+.question-area {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.question-area h2 {
+    margin-bottom: 25px;
+    color: #1a237e;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+.options {
+    display: grid;
+    gap: 15px;
+}
+
+.option {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-size: 1rem;
+}
+
+.option:hover {
+    border-color: #0d47a1;
+    background: #f0f7ff;
+}
+
+.option.selected {
+    border-color: #0d47a1;
+    background: #e3f2fd;
+}
+
+.option.correct {
+    border-color: #4caf50;
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.option.incorrect {
+    border-color: #f44336;
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* SONUÇ EKRANI */
+.result-container {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 25px auto;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.score-circle small {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.result-message {
+    font-size: 1.1rem;
+    margin: 25px 0;
+    color: #666;
+    line-height: 1.6;
+}
+
+.result-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+    color: #666;
+}
+
+.footer-note {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: #888;
+}
+
+/* LOADING */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.fa-spin {
+    margin-right: 10px;
+}
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .topic-card {
+        padding: 20px;
+    }
+    
+    .lesson-content {
+        padding: 20px;
+    }
+    
+    .result-buttons {
+        grid-template-columns: 1fr;
+    }
+}

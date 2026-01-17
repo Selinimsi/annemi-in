@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Trafik Sınav</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- GERİ BUTONU -->
+        <a href="konu.html" class="back-btn" id="backToLesson">
+            <i class="fas fa-arrow-left"></i> Konuya Dön
+        </a>
+        
+        <!-- TEST BAŞLIĞI -->
+        <header>
+            <h1 id="testBaslik">Test Yükleniyor...</h1>
+            <p class="subtitle" id="testInfo"></p>
+        </header>
+        
+        <!-- İLERLEME -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="progress-info">
+                <span id="currentQuestion">1</span>/<span id="totalQuestions">5</span>
+                <span class="score">Skor: <span id="score">0</span></span>
+            </div>
+        </div>
+        
+        <!-- SORU ALANI -->
+        <div class="question-area">
+            <h2 id="questionText">Soru yükleniyor...</h2>
+            
+            <div class="options" id="optionsContainer">
+                <!-- Seçenekler buraya gelecek -->
+            </div>
+            
+            <button id="nextBtn" class="btn btn-primary" style="display: none;">
+                <i class="fas fa-arrow-right"></i> Sonraki Soru
+            </button>
+        </div>
+        
+        <!-- SONUÇ EKRANI (Başlangıçta gizli) -->
+        <div id="resultScreen" style="display: none;">
+            <div class="result-container">
+                <h2><i class="fas fa-trophy"></i> Test Tamamlandı!</h2>
+                
+                <div class="score-circle">
+                    <span id="finalScore">0</span>
+                    <small>/</small>
+                    <small id="maxScore">5</small>
+                </div>
+                
+                <p id="resultMessage" class="result-message"></p>
+                
+                <div class="result-buttons">
+                    <a href="#" id="restartBtn" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Tekrar Dene
+                    </a>
+                    <a href="index.html" class="btn btn-primary">
+                        <i class="fas fa-home"></i> Ana Sayfa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // TÜM SORULAR
+        const allQuestions = {
+            1: [
+                {
+                    question: "Trafikte geçiş üstünlüğü nereden gelir?",
+                    options: ["Tabeladan gelir", "Durumdan gelir", "Aracın büyüklüğünden gelir", "Sürücünün tecrübesinden gelir"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Hangi durumda acil araçlar geçiş üstünlüğüne sahip değildir?",
+                    options: ["Siren çalıyorken", "Görev halindeyken", "Sadece ışıkları yanıyorken", "Siren çalıyor ve görev halindeyken"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Tali yoldan ana yola çıkan sürücü ne yapmalıdır?",
+                    options: ["Hızlıca geçmeli", "Ana yoldaki araçlara yol vermeli", "Korna çalmalı", "Sağdan geldiği için geçmeli"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Eşit şartlardaki kavşakta hangi kural geçerlidir?",
+                    options: ["Soldan gelen geçer", "Hızlı olan geçer", "Sağdan gelen geçer", "Önce gelen geçer"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Yeşil ışık yanıyor ama kavşak tıkalı. Ne yaparsın?",
+                    options: ["Kavşağa girerim", "Korna çalarak ilerlerim", "Kavşağa girmeden beklerim", "Yayalara yol veririm"],
+                    correctAnswer: 2
+                }
+            ],
+            2: [
+                {
+                    question: "Şerit değiştirirken ilk yapılması gereken nedir?",
+                    options: ["Sinyal vermek", "Aynaya bakmak", "Hızlanmak", "Korna çalmak"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Sürekli çizgi üzerinden ne yapılabilir?",
+                    options: ["Geçilebilir", "Sollama yapılabilir", "Şerit değiştirilebilir", "Hiçbiri"],
+                    correctAnswer: 3
+                },
+                {
+                    question: "U dönüşü yapan araç nasıl davranmalıdır?",
+                    options: ["Herkes ona yol vermeli", "O herkese yol vermeli", "Sadece sağdan gelenlere yol vermeli", "Korna çalmalı"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Sollama nerede yasaktır?",
+                    options: ["Sadece virajda", "Sadece köprüde", "Yaya geçidinde", "Sadece tünelde"],
+                    correctAnswer: 2
+                }
+            ],
+            3: [
+                {
+                    question: "Akü takviyesinde doğru bağlantı sırası nedir?",
+                    options: ["(+) önce, (-) sonra", "(-) önce, (+) sonra", "İkisi aynı anda", "Fark etmez"],
+                    correctAnswer: 0
+                },
+                {
+                    question: "Akü neden boşalır?",
+                    options: ["Motor çalışırken", "Farlar açık unutulunca", "Yağ eksik olunca", "Lastik basıncı düşük olunca"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Marş basıyor ama araç çalışmıyorsa sorun ne olabilir?",
+                    options: ["Akü bitmiş", "Alternatör arızalı", "Yakıt sistemi arızalı", "Farlar açık kalmış"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Hararet göstergesi yükselirse ne yapılır?",
+                    options: ["Biraz daha gidilir", "Radyatöre su eklenir", "Araç durdurulur", "Pencere açılır"],
+                    correctAnswer: 2
+                }
+            ],
+            4: [
+                {
+                    question: "Hangi ikaz lambası görüldüğünde araç derhal durdurulmalıdır?",
+                    options: ["Sarı motor arıza lambası", "Kırmızı yağ lambası", "ABS lambası", "Sinyal lambası"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Hararet lambası yanarsa ne yapılır?",
+                    options: ["Hemen radyatör kapağı açılır", "Araç durdurulur ve soğuması beklenir", "Su eklenir ve yola devam edilir", "Pencere açılıp havalandırılır"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Sarı motor arıza lambası ne anlama gelir?",
+                    options: ["Araç hemen durdurulmalı", "Motor aşırı ısınmış", "Sensör hatası var, servise gidilmeli", "Akü bitmek üzere"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Hangi lamba acil durum belirtmez?",
+                    options: ["Kırmızı yağ lambası", "Kırmızı hararet lambası", "Yeşil sinyal lambası", "Kırmızı akü lambası"],
+                    correctAnswer: 2
+                }
+            ],
+            5: [
+                {
+                    question: "Korna ne zaman kullanılmalıdır?",
+                    options: ["Selam vermek için", "Acele ettirmek için", "Tehlikeyi önlemek için", "Sinirlenince"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Yaya geçidinde yürüyen yaşlı bir kişi görünce ne yapılır?",
+                    options: ["Korna çalınır", "Hızlıca geçilir", "Durulur ve yol verilir", "Selektör yapılır"],
+                    correctAnswer: 2
+                },
+                {
+                    question: "Sisli havada ne yapılmalıdır?",
+                    options: ["Hız artırılır", "Sis lambaları yakılır, hız düşürülür", "Sık sık korna çalınır", "Yakın takip edilir"],
+                    correctAnswer: 1
+                }
+            ]
+        };
+        
+        // TEST DURUMU
+        let currentTest = {
+            konuId: 1,
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            selectedAnswer: null
+        };
+        
+        // SAYFA YÜKLENDİĞİNDE
+        document.addEventListener('DOMContentLoaded', function() {
+            // URL'den konu ID'sini al
+            const urlParams = new URLSearchParams(window.location.search);
+            currentTest.konuId = urlParams.get('konu') || localStorage.getItem('selectedTopic') || 1;
+            
+            // Soruları yükle
+            currentTest.questions = allQuestions[currentTest.konuId] || [];
+            
+            // Test başlığını güncelle
+            document.getElementById('testBaslik').textContent = `Konu ${currentTest.konuId} Testi`;
+            document.getElementById('testInfo').textContent = `${currentTest.questions.length} soru`;
+            
+            // Geri butonunu güncelle
+            document.getElementById('backToLesson').href = `konu.html?konu=${currentTest.konuId}`;
+            
+            // İlk soruyu yükle
+            loadQuestion();
+        });
+        
+        // SORU YÜKLE
+        function loadQuestion() {
+            const question = currentTest.questions[currentTest.currentIndex];
+            
+            // İlerleme çubuğunu güncelle
+            const progress = ((currentTest.currentIndex + 1) / currentTest.questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            // Soru bilgilerini güncelle
+            document.getElementById('currentQuestion').textContent = currentTest.currentIndex + 1;
+            document.getElementById('totalQuestions').textContent = currentTest.questions.length;
+            document.getElementById('score').textContent = currentTest.score;
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Seçenekleri oluştur
+            const optionsHtml = question.options.map((option, index) => `
+                <div class="option" onclick="selectAnswer(${index})">
+                    ${String.fromCharCode(65 + index)}) ${option}
+                </div>
+            `).join('');
+            
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            
+            // Butonları sıfırla
+            document.getElementById('nextBtn').style.display = 'none';
+            currentTest.selectedAnswer = null;
+            
+            // Seçenekleri aktif et
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'auto';
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+        }
+        
+        // CEVAP SEÇ
+        window.selectAnswer = function(answerIndex) {
+            if (currentTest.selectedAnswer !== null) return;
+            
+            currentTest.selectedAnswer = answerIndex;
+            const correctIndex = currentTest.questions[currentTest.currentIndex].correctAnswer;
+            
+            // Tüm seçenekleri devre dışı bırak
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Seçili seçeneği işaretle
+            document.querySelectorAll('.option')[answerIndex].classList.add('selected');
+            
+            // Doğru cevabı göster
+            document.querySelectorAll('.option')[correctIndex].classList.add('correct');
+            
+            // Yanlışsa yanlış seçeneği de göster
+            if (answerIndex !== correctIndex) {
+                document.querySelectorAll('.option')[answerIndex].classList.add('incorrect');
+            } else {
+                // Doğru cevap
+                currentTest.score++;
+                document.getElementById('score').textContent = currentTest.score;
+            }
+            
+            // Sonraki butonunu göster
+            document.getElementById('nextBtn').style.display = 'flex';
+        };
+        
+        // SONRAKI SORU
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            currentTest.currentIndex++;
+            currentTest.selectedAnswer = null;
+            
+            if (currentTest.currentIndex < currentTest.questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        });
+        
+        // SONUÇLARI GÖSTER
+        function showResults() {
+            const percentage = Math.round((currentTest.score / currentTest.questions.length) * 100);
+            
+            // Soru alanını gizle
+            document.querySelector('.question-area').style.display = 'none';
+            
+            // Sonuç ekranını göster
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            // Skoru güncelle
+            document.getElementById('finalScore').textContent = currentTest.score;
+            document.getElementById('maxScore').textContent = currentTest.questions.length;
+            
+            // Mesajı ayarla
+            let message = '';
+            if (percentage === 100) {
+                message = "🎉 Mükemmel! Tüm soruları doğru bildin!";
+            } else if (percentage >= 70) {
+                message = "👍 Harika! Konuyu çok iyi anlamışsın!";
+            } else if (percentage >= 50) {
+                message = "📚 İyi gidiyorsun! Biraz daha tekrar yap.";
+            } else {
+                message = "💪 Konuyu tekrar çalış. Başaracaksın!";
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+            
+            // Tekrar dene butonunu ayarla
+            document.getElementById('restartBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                restartTest();
+            });
+        }
+        
+        // TESTİ YENİDEN BAŞLAT
+        function restartTest() {
+            currentTest.currentIndex = 0;
+            currentTest.score = 0;
+            currentTest.selectedAnswer = null;
+            
+            // Soru alanını göster
+            document.querySelector('.question-area').style.display = 'block';
+            
+            // Sonuç ekranını gizle
+            document.getElementById('resultScreen').style.display = 'none';
+            
+            // İlk soruyu yükle
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>

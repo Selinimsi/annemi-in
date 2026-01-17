@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konu Anlatımı - Trafik Sınav</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- GERİ BUTONU -->
+        <a href="index.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Ana Sayfa
+        </a>
+        
+        <!-- KONU BAŞLIĞI -->
+        <header>
+            <h1 id="konuBaslik">Konu Yükleniyor...</h1>
+            <p class="subtitle" id="konuAciklama"></p>
+        </header>
+        
+        <!-- KONU İÇERİĞİ -->
+        <div class="lesson-content" id="lessonContent">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Konu yükleniyor...
+            </div>
+        </div>
+        
+        <!-- TESTE BAŞLA BUTONU -->
+        <div class="action-buttons">
+            <a href="#" id="startQuizBtn" class="btn btn-primary">
+                <i class="fas fa-play-circle"></i> Teste Başla
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // TÜM KONU VERİLERİ
+        const konular = {
+            1: {
+                title: "Trafik Kuralları & Geçiş Üstünlüğü",
+                description: "Sınavın bel kemiği konusu • 5 soru",
+                icon: "fas fa-traffic-light",
+                lesson: `
+                    <h3>🚦 TRAFİK KURALLARI & GEÇİŞ ÜSTÜNLÜĞÜ</h3>
+                    <div class="highlight">
+                        <p><strong>Bu konu sınavın bel kemiği. Bunu anlamadan devam etmek saçmalık.</strong></p>
+                    </div>
+                    
+                    <h4>📌 TEMEL PRENSİP:</h4>
+                    <p><strong>Trafikte geçiş üstünlüğü TABELADAN değil, DURUMDAN gelir.</strong></p>
+                    
+                    <h4>🚑 GEÇİŞ ÜSTÜNLÜĞÜ SIRALAMASI</h4>
+                    <ol>
+                        <li><strong>Acil Araçlar</strong> (Ambulans, İtfaiye, Polis)
+                            <div class="note">→ Siren + görev halinde olmalı. Siren yoksa üstünlük de yok.</div>
+                        </li>
+                        <li><strong>Raylı Sistem</strong> (Tramvay)
+                            <div class="note">→ Her zaman üstün. Nokta.</div>
+                        </li>
+                        <li><strong>Ana Yol – Tali Yol</strong>
+                            <div class="warning">→ Ana yoldaki geçer, Tali yoldaki durur.</div>
+                        </li>
+                    </ol>
+                    
+                    <h4>➕ KAVŞAKTA ALTIN KURAL</h4>
+                    <p><strong>Eşit şartlarda: SAĞDAN gelen geçer</strong></p>
+                    <p>Ama dikkat: Tabela, ana yol veya ışık varsa onlar geçerli olur.</p>
+                    
+                    <h4>🚦 IŞIKLI KAVŞAK</h4>
+                    <ul>
+                        <li>🟢 Yeşil = geç</li>
+                        <li>🟡 Sarı = DURMAYA HAZIRLAN</li>
+                        <li>🔴 Kırmızı = dur</li>
+                    </ul>
+                `
+            },
+            2: {
+                title: "Şerit Kullanımı & Manevralar",
+                description: "Şerit değiştirme ve manevra kuralları • 4 soru",
+                icon: "fas fa-road",
+                lesson: `
+                    <h3>🚗 ŞERİT KULLANIMI & MANEVRALAR</h3>
+                    <div class="highlight">
+                        <p><strong>Burası 'resmi okumayı bilmeyenlerin' döküldüğü yer.</strong></p>
+                    </div>
+                    
+                    <h4>🛣️ ŞERİT KULLANIMI – TEMEL KURAL</h4>
+                    <p>Her şerit BİR HAK demektir. "Kafama göre geçerim" yok.</p>
+                    
+                    <h4>🔄 ŞERİT DEĞİŞTİRME</h4>
+                    <p>Şerit değiştirmek ZORUNLU DEĞİLSE yapılmaz. Sırasıyla:</p>
+                    <ol>
+                        <li>Aynaya bak</li>
+                        <li>Sinyal ver</li>
+                        <li>Kör noktayı kontrol et</li>
+                        <li>Güvenli boşluk bırak</li>
+                    </ol>
+                    
+                    <h4>🚫 SÜREKLİ ÇİZGİ</h4>
+                    <ul>
+                        <li>Üzerinden geçilmez</li>
+                        <li>Sollama yapılmaz</li>
+                        <li>Şerit değiştirilmez</li>
+                    </ul>
+                `
+            },
+            3: {
+                title: "Araç Tekniği / Motor Bilgisi",
+                description: "Akü, motor, yağ-su sistemleri • 4 soru",
+                icon: "fas fa-car-battery",
+                lesson: `
+                    <h3>🔧 ARAÇ TEKNİĞİ / MOTOR BİLGİSİ</h3>
+                    <div class="highlight">
+                        <p><strong>Burası saf bilgi. Ezberlemezsen geçemezsin.</strong></p>
+                    </div>
+                    
+                    <h4>🔋 AKÜ (En Sık Çıkan)</h4>
+                    <p>Akü:</p>
+                    <ul>
+                        <li>Araca ilk elektriği verir</li>
+                        <li>Marş motorunu çalıştırır</li>
+                        <li>Motor çalışınca görevi azalır</li>
+                    </ul>
+                    
+                    <h4>🔌 AKÜ TAKVİYESİ (SINAV KLİŞESİ)</h4>
+                    <p>Sıra DEĞİŞMEZ:</p>
+                    <ol>
+                        <li>Artı (+) → Artı (+)</li>
+                        <li>Eksi (–) → Sağlam aracın gövdesi</li>
+                    </ol>
+                `
+            },
+            4: {
+                title: "Gösterge Paneli & İkaz Lambaları",
+                description: "Kırmızı, sarı ikaz lambaları • 4 soru",
+                icon: "fas fa-exclamation-triangle",
+                lesson: `
+                    <h3>⚠️ GÖSTERGE PANELİ & İKAZ LAMBALARI</h3>
+                    <div class="highlight">
+                        <p><strong>Burası ezber + doğru tepki konusu. Yorum yok.</strong></p>
+                    </div>
+                    
+                    <h4>🔴 KIRMIZI İKAZ LAMBALARI (ACİL)</h4>
+                    <ul>
+                        <li>🛢️ <strong>Yağ lambası:</strong> Motor yağı basıncı yok
+                            <div class="warning">→ DERHAL dur – motoru stop et</div>
+                        </li>
+                        <li>🌡️ <strong>Hararet lambası:</strong> Motor aşırı ısınıyor
+                            <div class="warning">→ Güvenli yere çek, motoru durdur</div>
+                        </li>
+                    </ul>
+                    
+                    <h4>🟡 SARI İKAZ LAMBALARI (UYARI)</h4>
+                    <ul>
+                        <li>⚙️ <strong>Motor arıza lambası:</strong> Sensör hatası</li>
+                        <li>🚗 <strong>ABS lambası:</strong> ABS devre dışı</li>
+                    </ul>
+                `
+            },
+            5: {
+                title: "Doğru Sürücü Davranışları",
+                description: "Trafikte doğru tutum ve davranışlar • 3 soru",
+                icon: "fas fa-user-check",
+                lesson: `
+                    <h3>🧠 DOĞRU SÜRÜCÜ DAVRANIŞLARI</h3>
+                    <div class="highlight">
+                        <p><strong>Burası: ne hissedersin değil, ne yapman gerekir.</strong></p>
+                    </div>
+                    
+                    <h4>📯 KORNA KULLANIMI</h4>
+                    <p>Korna SADECE:</p>
+                    <ul>
+                        <li>Tehlikeyi önlemek için</li>
+                        <li>Dikkat çekmek için</li>
+                    </ul>
+                    
+                    <h4>⚠️ TEHLİKE ANINDA</h4>
+                    <p>Bir risk gördün:</p>
+                    <ol>
+                        <li>Önce hız azalt</li>
+                        <li>Gerekirse dur</li>
+                        <li>Kaçış alanı ara</li>
+                    </ol>
+                `
+            }
+        };
+        
+        // SORULAR (test.html için)
+        const sorular = {
+            1: [
+                {
+                    question: "Trafikte geçiş üstünlüğü nereden gelir?",
+                    options: ["Tabeladan", "Durumdan", "Aracın büyüklüğünden", "Sürücünün tecrübesinden"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Hangi durumda acil araçlar geçiş üstünlüğüne sahip değildir?",
+                    options: ["Siren çalıyorken", "Görev halindeyken", "Sadece ışıkları yanıyorken", "Siren çalıyor ve görev halindeyken"],
+                    correctAnswer: 2
+                }
+            ],
+            2: [
+                {
+                    question: "Şerit değiştirirken ilk yapılması gereken nedir?",
+                    options: ["Sinyal vermek", "Aynaya bakmak", "Hızlanmak", "Korna çalmak"],
+                    correctAnswer: 1
+                },
+                {
+                    question: "Sürekli çizgi üzerinden ne yapılabilir?",
+                    options: ["Geçilebilir", "Sollama yapılabilir", "Şerit değiştirilebilir", "Hiçbiri"],
+                    correctAnswer: 3
+                }
+            ],
+            // ... diğer konuların soruları
+        };
+        
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function() {
+            // URL'den konu ID'sini al
+            const urlParams = new URLSearchParams(window.location.search);
+            const konuId = urlParams.get('konu') || localStorage.getItem('selectedTopic') || 1;
+            
+            // Konu bilgilerini yükle
+            const konu = konular[konuId];
+            
+            if (konu) {
+                // Başlık ve içeriği güncelle
+                document.getElementById('konuBaslik').textContent = konu.title;
+                document.getElementById('konuAciklama').textContent = konu.description;
+                document.getElementById('lessonContent').innerHTML = konu.lesson;
+                
+                // Test butonunu güncelle
+                const testBtn = document.getElementById('startQuizBtn');
+                testBtn.href = `test.html?konu=${konuId}`;
+                testBtn.innerHTML = `<i class="fas fa-play-circle"></i> Teste Başla (${sorular[konuId]?.length || 0} soru)`;
+                
+                // Konu ID'sini localStorage'a kaydet
+                localStorage.setItem('selectedTopic', konuId);
+            }
+        });
+    </script>
+</body>
+</html>
